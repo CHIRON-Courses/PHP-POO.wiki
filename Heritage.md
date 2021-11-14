@@ -1,8 +1,10 @@
 # [L'héritage](https://www.php.net/manual/fr/language.oop5.inheritance.php)
 
-Une classe peut hériter d'une autre avec le mot clef `extends`. Elle peut **accéder à l'ensemble des propriétés et méthodes qui ne sont pas private**.
+Une classe peut hériter d'une autre avec le mot clef `extends`. Elle peut **accéder à l'ensemble des propriétés et
+méthodes qui ne sont pas private**.
 
-L'héritage permet de `factoriser` des fonctionnalités dans la classe parente et pouvoir les utiliser dans plusieurs classes enfants. Il n'est possible d'étendre que d'une seule classe parente.
+L'héritage permet de `factoriser` des fonctionnalités dans la classe parente et pouvoir les utiliser dans plusieurs
+classes enfants. Il n'est possible d'étendre que d'une seule classe parente.
 
 ## Déclaration
 
@@ -20,16 +22,17 @@ class Etudiant extends Personne
 
 ## Propriété et méthode
 
-Si le parent possède des propriétés ou des méthodes, ils peuvent être invoqué depuis une classe enfant. On dit que la classe enfant hérite des propriétés et des méthodes de la classe parente.
+Si le parent possède des propriétés ou des méthodes, ils peuvent être invoqués depuis une classe enfant. On dit que la
+classe enfant hérite des propriétés et des méthodes de la classe parente.
 
 ```php
 class Personne
 {
-    public string $message = "Hello";
+    $message = 'Je suis une personne';
 
-    public function sayHello(): void
+    function ditBonjour()
     {
-		echo "Hello";
+		echo 'Bonjour';
     }
 }
 
@@ -38,51 +41,54 @@ class Etudiant extends Personne
 }
 
 $obj = new Etudiant();
-$obj->message; // Hello
-$obj->sayHello(); // Hello
+$obj->ditBonjour(); // Bonjour
+$obj->message; // Je suis une personne
 ```
 
-Une classe enfant peut surcharger une méthode de la classe parent pour redéfinir sa fonctionnalité. Pour cela, elle doit la redéclarer avec le même nom que dans la classe parente.
+Une classe enfant peut surcharger une méthode de la classe parente pour redéfinir sa fonctionnalité. Pour cela, elle
+doit la redéclarer avec le même nom que dans la classe parente.
 
 ```php
 class Personne
 {
-    public string $message = "Hello";
+    $message = "Je suis";
 
-    public function sayHello(): void
+    function ditMessage()
     {
-		echo $this->message;
+		echo $this->message . " une personne";
     }
 }
 
 class Etudiant extends Personne
 {
-    public string $target = "World";
+    $nom = "John Doe";
     
-    public function sayHello(): void
+    function ditMessage()
     {
-        echo this->message . " " . $this->target;
+        echo this->message . " " . $this->nom;
     }
 }
 
 $obj = new Etudiant();
-$obj->sayHello(); // Hello World
+$obj->ditMessage(); // Je suis John Doe
 ```
 
 --------
 
 ## Constructeur
 
-Si l'enfant possède un constructeur il sera invoqué. Si le parent possède un constructeur et que l'enfant ne l'a pas déclaré il sera invoqué.
+Si l'enfant possède un constructeur, il sera invoqué. Si le parent possède un constructeur et que l'enfant ne l'a pas
+déclaré il sera invoqué.
 
-En présence des deux constructeurs, il faut invoquer le constructeur `parent` depuis l'enfant afin qu'il puisse initialiser l'objet correctement.
+En présence des deux constructeurs, il faut invoquer le constructeur `parent` depuis l'enfant afin qu'il puisse
+initialiser l'objet correctement.
 
 ```php
 class Personne
 {
-    public string $message;
+    $message;
 
-    public function __construct(string $message)
+    function __construct($message)
     {
         $this->message = $message;
     }
@@ -90,20 +96,20 @@ class Personne
 
 class Etudiant extends Personne
 {
-    public string $target;
+    $nom;
 
-    public function __construct(string $message, string $target)
+    function __construct($message, $nom)
     {
         parent::__construct($message);
-        $this->target = $target;
+        $this->nom = $nom;
     }
 }
 
-$obj = new Etudiant("Hello", "World");
-echo $obj->message; // Hello
-echo $obj->target; // World
+$obj1 = new Etudiant("Je suis", "John Doe");
+echo $obj1->message; // Je suis
+echo $obj1->nom; // John Doe
+
+$obj2 = new Etudiant("Je suis", "Yoda");
+echo $obj2->nom; // Yoda
+echo $obj2->message; // Je suis
 ```
-
-----------
-
-[Retour au sommaire](_Sidebar.md)

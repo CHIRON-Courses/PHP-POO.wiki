@@ -1,6 +1,8 @@
 # [Abstract](https://www.php.net/manual/fr/language.oop5.abstract.php)
 
-PHP peut avoir des classes et méthodes abstraites. Les **classes définies comme abstraites ne peuvent pas être instanciées**, et **toute classe contenant au moins une méthode abstraite doit elle-aussi être abstraite**. Les méthodes définies comme abstraites déclarent simplement la signature de la méthode, elles ne peuvent définir son implémentation.
+PHP peut avoir des classes et méthodes abstraites. Les **classes définies comme abstraites ne peuvent pas être
+instanciées**, et **toute classe contenant au moins une méthode abstraite doit elle-aussi être abstraite**. Les méthodes
+définies comme abstraites déclarent simplement la signature de la méthode, elles ne peuvent définir son implémentation.
 
 ## Déclaration d'une classe abstraite
 
@@ -34,7 +36,7 @@ $obj->parler(); // Blah blah blah...
 ```php
 abstract class Employe
 {
-    abstract public function calculerSalaire(): void;
+    abstract public function calculerSalaire(): float;
 }
 ```
 
@@ -45,23 +47,21 @@ abstract class Employe
 {
     protected string $numSS;
     
-    abstract public function calculerSalaire(): void;
+    abstract public function calculerSalaire(): float;
 }
 
 class Commercial extends Employe
 {
     private int $vente;
-    private int $pourcentage;
+    private float $pourcentage;
 
-    public function calculerSalaire(): void
+    public function calculerSalaire(): float
     {
-        echo $this->vente * $this->pourcentage;
+        return $this->vente * $this->pourcentage;
     }
 }
 ```
 
-Lors de l'héritage d'une classe abstraite, toutes les méthodes marquées comme abstraites dans la déclaration de la classe parente doivent être définies par la classe enfant et suivre les règles habituelles d'héritage et de compatibilité de signature.
-
-----------
-
-[Retour au sommaire](_Sidebar.md)
+Lors de l'héritage d'une classe abstraite, toutes les méthodes marquées comme abstraites dans la déclaration de la
+classe parente doivent être définies par la classe enfant et suivre les règles habituelles d'héritage et de
+compatibilité de signature.

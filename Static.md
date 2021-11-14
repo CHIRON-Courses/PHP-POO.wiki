@@ -1,6 +1,7 @@
 # [Static](https://www.php.net/manual/fr/language.oop5.static.php)
 
-Le fait de déclarer des propriétés ou des méthodes comme statiques vous permet d'y accéder sans avoir besoin d'instancier la classe. Ceci peuvent être accédé statiquement depuis une instance d'objet.
+Le fait de déclarer des propriétés ou des méthodes comme statiques vous permet d'y accéder sans avoir besoin d'
+instancier la classe. Ceci peuvent être accédé statiquement depuis une instance d'objet.
 
 ## Déclaration
 
@@ -15,7 +16,9 @@ class Personne
     }
 }
 ```
-Comme les méthodes statiques peuvent être appelées sans qu'une instance d'objet n'ait été créée, la pseudo-variable `$this` n'est pas disponible dans les méthodes déclarées comme statiques.
+
+Comme les méthodes statiques peuvent être appelées sans qu'une instance d'objet n'ait été créée, la
+pseudo-variable `$this` n'est pas disponible dans les méthodes déclarées comme statiques.
 
 ## Utilisation en dehors de la classe
 
@@ -41,11 +44,12 @@ $obj::staticMethod(); // "Méthode statique"
 
 ## Utilisation dans la classe
 
-Trois mots-clé spéciaux, `self`, `parent`, et `static` sont utilisés pour accéder aux propriétés ou aux méthodes depuis la définition de la classe. 
+Trois mots-clé spéciaux, `self`, `parent`, et `static` sont utilisés pour accéder aux propriétés ou aux méthodes depuis
+la définition de la classe.
 
 ```php
 class Personne {
-    const CONST_VALUE = "Une valeur constante";
+    public const CONST_VALUE = "Une valeur constante";
 }
 
 class Etudiant extends Personne
@@ -79,7 +83,3 @@ class Etudiant extends Personne
 $obj = new Etudiant();
 $obj->staticTest();
 ```
-
-----------
-
-[Retour au sommaire](_Sidebar.md)

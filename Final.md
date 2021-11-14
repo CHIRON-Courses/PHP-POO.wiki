@@ -1,6 +1,7 @@
 # [Final](https://www.php.net/manual/fr/language.oop5.final.php)
 
-Le mot-clé `final` empêche les classes enfants de surcharger une méthode en préfixant la définition. Si la classe elle-même est définie comme finale, elle ne pourra pas être étendue.
+Le mot-clé `final` empêche les classes enfants de surcharger une méthode en préfixant la définition. Si la classe
+elle-même est définie comme finale, elle ne pourra pas être étendue.
 
 ## Déclaration d'une classe final
 
@@ -21,7 +22,3 @@ class Formateur
     }
 }
 ```
-
-----------
-
-[Retour au sommaire](_Sidebar.md)

@@ -1,6 +1,7 @@
 # [Les interfaces](https://www.php.net/manual/fr/language.oop5.interfaces.php)
 
-Une `interface` n'est pas instanciable, elle déclare des prototypes de méthodes public. En implémentant une interface, la classe devient du type de l'interface en proposant un **standard d’interaction**.
+Une `interface` n'est pas instanciable, elle déclare des prototypes de méthodes public. En implémentant une interface,
+la classe devient du type de l'interface en proposant un **standard d’interaction**.
 
 ## Déclaration
 
@@ -58,7 +59,7 @@ Il est possible de créer ses propres exceptions en utilisant les notions abord�
 ## Déclaration
 
 ```php
-class StudentException extends Exception
+class EtudiantException extends Exception
 {
 }
 ```
@@ -69,13 +70,9 @@ L'avantage est de pouvoir attraper une exception précise.
 
 ```php
 try {
-    $student = new Student();
-    $student->learn();
-} catch (StudentException $e) {
+    $etudiant = new Etudiant();
+    $etudiant->learn();
+} catch (EtudiantException $e) {
     echo  $e-getMessage();
 }
 ```
-
-----------
-
-[Retour au sommaire](_Sidebar.md)

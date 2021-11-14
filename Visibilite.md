@@ -5,9 +5,9 @@
 ```php
 class Visibilite
 {
-    public string $publicProperty = "Public property";
+    public $publicProperty = "Public property";
 
-    public function publicMethod(): void
+    public function publicMethod()
     {
         echo "Public method";
     }
@@ -20,16 +20,19 @@ $obj->publicMethod(); // Public method
 
 Une propriété ou une méthode `public` est accessible partout.
 
-La bonne pratique consiste à ne pas déclarer les propriétés public pour ne pas compromettre l'intégrité des données et préserver le bon fonctionnement des méthodes. En revanche, les méthodes `Getter` ou `Setter` (respectivement appelées `Assesseur` et `Mutateur`) seront public parce qu'elles permettent de récupérer ou d'assigner des valeurs à nos propriétés.
+La bonne pratique consiste à ne pas déclarer les propriétés `public` pour ne pas compromettre l'intégrité des données et
+préserver le bon fonctionnement des méthodes. En revanche, les méthodes `Getter` ou `Setter` (respectivement
+appelées `Assesseur` et `Mutateur`) seront `public` parce qu'elles permettent de récupérer ou d'assigner des valeurs à
+nos propriétés.
 
 ## Private
 
 ```php
 class Visibilite
 {
-    private string $privateProperty = "Private property";   
+    private $privateProperty = "Private property";   
 
-    private function privateMethod(): void
+    private function privateMethod()
     {
         echo "Private method";
     }
@@ -40,16 +43,16 @@ echo $obj->privateProperty; // Fatal Error
 $obj->privateMethod(); // Fatal Error
 ```
 
-Une propriété ou une méthode `private` n'est accessible qu'à la classe elle même.
+Une propriété ou une méthode `private` n'est accessible qu'à la classe elle-même.
 
 ## Protected
 
 ```php
 class Visibilite
 {
-    protected string $protectedProperty = "Protected property";
+    protected $protectedProperty = "Protected property";
 
-    private function protectedMethod(): void
+    private function protectedMethod()
     {
         echo "Protected method";
     }
@@ -60,8 +63,5 @@ echo $obj->protectedProperty ; // Fatal Error
 $obj->protectedMethod(); // Fatal Error
 ```
 
-Une propriété ou une méthode `protected` est accessible à la classe elle même et ses enfants, **ce niveau de visibilité concerne l'héritage**.
-
-----------
-
-[Retour au sommaire](_Sidebar.md)
+Une propriété ou une méthode `protected` est accessible à la classe elle-même et ses enfants, **ce niveau de visibilité
+concerne l'héritage**.
