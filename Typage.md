@@ -97,6 +97,34 @@ class Personne
 
 ----------
 
+# [L'opérateur objet nullsafe](https://www.php.net/manual/fr/language.oop5.basic.php#language.oop5.basic.nullsafe)
+
+À partir de PHP 8.0.0, les méthodes et propriétés peuvent aussi être accédés avec l'opérateur nullsafe `?->`.
+L'opérateur nullsafe fonctionne à l'identique que l'accès de propriétés ou méthodes comme si dessus, à l'exception que
+si l'objet qui est déréférencé est null alors null sera retourné au lieu de lancer une exception. Si le déréférencement
+fait par d'une chaîne, le reste de la chaîne est ignoré.
+
+L'effet est similaire à entourer chaque accès par une vérification avec `is_null()` d'abord, mais plus compact.
+
+```php
+// À partir de PHP 8.0.0, cette ligne:
+$result = $repository?->getUser(5)?->name;
+
+// Est équivalente à bloc de code suivant :
+if (is_null($repository)) {
+    $result = null;
+} else {
+    $user = $repository->getUser(5);
+    if (is_null($user)) {
+        $result = null;
+    } else {
+        $result = $user->name;
+    }
+}
+```
+
+----------
+
 # [Promotion du Constructeur](https://www.php.net/manual/fr/language.oop5.decon.php#language.oop5.decon.constructor.promotion)
 
 À partir de PHP 8.0.0, les paramètres du constructeur peuvent être promu pour correspondre à une propriété de l'objet.

@@ -5,7 +5,7 @@
 ```php
 class Personne
 {
-    $message;
+    public $message;
 
     function __construct()
     {
@@ -29,7 +29,7 @@ echo $pers->message; // Bonjour
 ```php
 class Personne
 {
-    $message;
+    public $message;
 
     function __construct($message)
     {
@@ -42,8 +42,8 @@ Il est encore plus intéressant de pouvoir initialiser les propriétés d'un obj
 lors de son instanciation.
 
 ```php
-$pers = new Personne("Bonjour");
-echo $pers->message; // Bonjour
+$pers = new Personne("Salut");
+echo $pers->message; // Salut
 ```
 
 ----------
@@ -68,6 +68,6 @@ Le destructeur sera appelé même si l'exécution du script est stoppée en util
 fonction [exit](https://www.php.net/manual/fr/function.exit.php).
 
 ```php
-$obj = new Personne();
+$pers = new Personne();
 exit; // Destruction de l'objet de la classe Personne
 ```

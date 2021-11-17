@@ -28,7 +28,7 @@ classe enfant hérite des propriétés et des méthodes de la classe parente.
 ```php
 class Personne
 {
-    $message = 'Je suis une personne';
+    public $message = 'Je suis une personne';
 
     function ditBonjour()
     {
@@ -42,7 +42,7 @@ class Etudiant extends Personne
 
 $obj = new Etudiant();
 $obj->ditBonjour(); // Bonjour
-$obj->message; // Je suis une personne
+echo $obj->message; // Je suis une personne
 ```
 
 Une classe enfant peut surcharger une méthode de la classe parente pour redéfinir sa fonctionnalité. Pour cela, elle
@@ -51,7 +51,7 @@ doit la redéclarer avec le même nom que dans la classe parente.
 ```php
 class Personne
 {
-    $message = "Je suis";
+    public $message = "Je suis";
 
     function ditMessage()
     {
@@ -61,11 +61,11 @@ class Personne
 
 class Etudiant extends Personne
 {
-    $nom = "John Doe";
+    public $nom = "John Doe";
     
     function ditMessage()
     {
-        echo this->message . " " . $this->nom;
+        echo $this->message . " " . $this->nom;
     }
 }
 
@@ -86,7 +86,7 @@ initialiser l'objet correctement.
 ```php
 class Personne
 {
-    $message;
+    public $message;
 
     function __construct($message)
     {
@@ -96,7 +96,7 @@ class Personne
 
 class Etudiant extends Personne
 {
-    $nom;
+    public $nom;
 
     function __construct($message, $nom)
     {
