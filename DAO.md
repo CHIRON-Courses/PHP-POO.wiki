@@ -10,26 +10,26 @@ Il vient ainsi compléter le modèle MVC.
 ## Utilisation
 
 ```php
-class EtudiantDao
+class ApprenantDao
 {
     public function getAll(): array
     {
         $options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
         $pdo = new PDO('databaseServerName', 'databaseUser', 'databasePassword', $options);
-        $stmt = $pdo->prepare("SELECT * FROM etudiant");
+        $stmt = $pdo->prepare("SELECT * FROM apprenant");
         $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_CLASS, Etudiant::class);
+        return $stmt->fetchAll(PDO::FETCH_CLASS, Apprenant::class);
     }
 
-    public function getById(int $id): Etudiant
+    public function getById(int $id): Apprenant
     {
         $options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
         $pdo = new PDO('databaseServerName', 'databaseUser', 'databasePassword', $options);
-        $stmt = $pdo->prepare("SELECT * FROM etudiant WHERE id = :id");
+        $stmt = $pdo->prepare("SELECT * FROM apprenant WHERE id = :id");
         $stmt->execute([
             ":id" => $id
         ]);
-        return $stmt->fetchObject(Etudiant::class);
+        return $stmt->fetchObject(Apprenant::class);
     }
 }
 ```

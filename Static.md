@@ -52,7 +52,7 @@ class Personne {
     public const CONST_VALUE = "Une valeur constante";
 }
 
-class Etudiant extends Personne
+class Apprenant extends Personne
 {
     public static $staticProperty = "Propriété statique";
 
@@ -62,7 +62,7 @@ class Etudiant extends Personne
     }
 }
 
-Etudiant::staticMethod();
+Apprenant::staticMethod();
 ```
 
 ```php
@@ -75,11 +75,11 @@ class Personne {
     }
 }
 
-class Etudiant extends Personne
+class Apprenant extends Personne
 {
     public static $staticProperty = "Propriété statique surchargé";
 }
 
-$obj = new Etudiant();
+$obj = new Apprenant();
 $obj->staticTest();
 ```

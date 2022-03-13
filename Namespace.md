@@ -8,7 +8,7 @@ permettent également d'utiliser des **normes de chargement de classes**.
 ```php
 namespace App\Controller;
 
-class EtudiantController
+class ApprenantController
 {
 }
 ```
@@ -16,9 +16,9 @@ class EtudiantController
 ## Utilisation
 
 ```php
-use App\Controller\EtudiantController;
+use App\Controller\ApprenantController;
 
-$obj = new EtudiantController();
+$obj = new ApprenantController();
 ```
 
 Chaque classe devrait être sous espace de nom respectant la norme `psr-4`.

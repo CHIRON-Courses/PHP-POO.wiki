@@ -18,7 +18,7 @@ couche réside dans le dossier `Model` ou `Entity`.
 ### Exemple
 
 ```php
-class Etudiant
+class Apprenant
 {
     private string $nom;
 
@@ -45,12 +45,12 @@ une ou plusieurs url par le procédé de routage. Cette couche réside dans le d
 ### Exemple
 
 ```php
-class EtudiantController
+class ApprenantController
 {
     public function show()
     {
-        $etudiant = new Etudiant();
-        $etudiant->setNom("John Doe");
+        $apprenant = new Apprenant();
+        $apprenant->setNom("John Doe");
         include "show.html.php";
     }
 }
@@ -67,10 +67,10 @@ ou `templates` à la racine du projet.
 ### Exemple
 
 ```php
-<h1>Etudiant</h1>
+<h1>Apprenant</h1>
 <ul>
     <li>
-        Nom : <?= $etudiant->getNom() ?>
+        Nom : <?= $apprenant->getNom() ?>
     </li>
 </ul>
 ```

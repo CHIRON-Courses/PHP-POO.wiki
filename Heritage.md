@@ -13,7 +13,7 @@ class Personne
 {
 }
 
-class Etudiant extends Personne
+class Apprenant extends Personne
 {
 }
 ```
@@ -32,15 +32,15 @@ class Personne
 
     function ditBonjour()
     {
-		echo 'Bonjour';
+        echo 'Bonjour';
     }
 }
 
-class Etudiant extends Personne
+class Apprenant extends Personne
 {
 }
 
-$obj = new Etudiant();
+$obj = new Apprenant();
 $obj->ditBonjour(); // Bonjour
 echo $obj->message; // Je suis une personne
 ```
@@ -55,11 +55,11 @@ class Personne
 
     function ditMessage()
     {
-		echo $this->message . " une personne";
+        echo $this->message . " une personne";
     }
 }
 
-class Etudiant extends Personne
+class Apprenant extends Personne
 {
     public $nom = "John Doe";
     
@@ -69,7 +69,7 @@ class Etudiant extends Personne
     }
 }
 
-$obj = new Etudiant();
+$obj = new Apprenant();
 $obj->ditMessage(); // Je suis John Doe
 ```
 
@@ -94,7 +94,7 @@ class Personne
     }
 }
 
-class Etudiant extends Personne
+class Apprenant extends Personne
 {
     public $nom;
 
@@ -105,11 +105,11 @@ class Etudiant extends Personne
     }
 }
 
-$obj1 = new Etudiant("Je suis", "John Doe");
+$obj1 = new Apprenant("Je suis", "John Doe");
 echo $obj1->message; // Je suis
 echo $obj1->nom; // John Doe
 
-$obj2 = new Etudiant("Je suis", "Yoda");
+$obj2 = new Apprenant("Je suis", "Yoda");
 echo $obj2->nom; // Yoda
 echo $obj2->message; // Je suis
 ```

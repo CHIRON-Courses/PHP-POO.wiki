@@ -6,7 +6,7 @@ la classe devient du type de l'interface en proposant un **standard d’interact
 ## Déclaration
 
 ```php
-interface EtudiantInterface
+interface ApprenantInterface
 {
     public function learn(): bool
 }
@@ -17,7 +17,7 @@ interface EtudiantInterface
 Une classe implémentant l'interface doit respecter les signatures déclarées.
 
 ```php
-class Etudiant implements EtudiantInterface
+class Apprenant implements ApprenantInterface
 {
     public function learn(): bool
     {
@@ -34,8 +34,8 @@ interface ProgrammeurInterface
     public function code(): bool
 }
 
-class Etudiant extends Personne implements 
-    EtudiantInterface, 
+class Apprenant extends Personne implements 
+    ApprenantInterface, 
     ProgrammeurInterface
 {
     public function learn(): bool
@@ -59,7 +59,7 @@ Il est possible de créer ses propres exceptions en utilisant les notions abord�
 ## Déclaration
 
 ```php
-class EtudiantException extends Exception
+class ApprenantException extends Exception
 {
 }
 ```
@@ -70,9 +70,9 @@ L'avantage est de pouvoir attraper une exception précise.
 
 ```php
 try {
-    $etudiant = new Etudiant();
-    $etudiant->learn();
-} catch (EtudiantException $e) {
+    $apprenant = new Apprenant();
+    $apprenant->learn();
+} catch (ApprenantException $e) {
     echo  $e-getMessage();
 }
 ```
